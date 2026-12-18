@@ -8,7 +8,7 @@ Everything the client changes lives in **`config.js`**:
 
 | What | Where in config.js |
 | --- | --- |
-| Top-left nav buttons (SHOP, ARCHIVE, SPHERE) | `navLeft` |
+| Top-left nav buttons (SHOP, ARCHIVE) | `navLeft` |
 | YouTube / SoundCloud / Tumblr / Instagram links | `socials` (empty `""` hides an icon) |
 | Photos on the spinning sphere | `sphere.images` |
 | Homepage background video | `hero.video` |
@@ -30,7 +30,7 @@ No API keys are stored in this site.
 
 ## Pages
 
-- `index.html` – video hero + photo sphere (drag to spin, click a photo to open it)
+- `index.html` – homepage: video hero + photo sphere (drag to spin, click a photo to open it)
 - `archive.html` – grid of sections, each opens a photo gallery
 - `shop.html`, `contact.html`, `refund-policy.html`
 

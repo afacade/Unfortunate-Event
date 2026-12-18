@@ -13,11 +13,11 @@ window.SITE = {
   byline: "by unfortunatevent",
   email: "contact.unfortunatevent@gmail.com",
 
-  /* Left side of the top bar. "href" is the page each button opens. */
+  /* Left side of the top bar. "href" is the page each button opens.
+     The photo sphere is on the homepage (index.html); the logo also goes there. */
   navLeft: [
     { label: "SHOP", href: "shop.html" },
-    { label: "ARCHIVE", href: "archive.html" },
-    { label: "SPHERE", href: "index.html" } // new button: opens the photo-sphere view
+    { label: "ARCHIVE", href: "archive.html" }
   ],
 
   /* Icons on the right side of the top bar (and in the footer).
