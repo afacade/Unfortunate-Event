@@ -1,5 +1,10 @@
 node_modules/
+.next/
+out/
+/media/
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
 .DS_Store
 Thumbs.db
-.vercel/
-.netlify/
