@@ -1,0 +1,46 @@
+# One server: the site (Next.js + Payload) and its Postgres database.
+# Works as-is with Coolify or Dokploy ("Docker Compose" deployment) or plain
+# `docker compose up -d`. Set the variables in the host's UI or in a .env file.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://payload:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/payload
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?set PAYLOAD_SECRET}
+      # The public address, e.g. https://unfortunatevent.ca
+      SERVER_URL: ${SERVER_URL:-}
+      # Optional Hetzner Object Storage for uploads (leave S3_BUCKET empty to use the volume below)
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_REGION: ${S3_REGION:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+    volumes:
+      - media:/app/media
+    # Coolify/Dokploy route your domain to this port themselves. For plain
+    # `docker compose up` on a server, change "expose" to: ports: ["3000:3000"]
+    expose:
+      - "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: payload
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: payload
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U payload -d payload"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  media:
+  pgdata:

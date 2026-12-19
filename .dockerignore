@@ -1,0 +1,9 @@
+node_modules
+.next
+media
+.env
+.env*.local
+.git
+docs
+*.md
+!README.md
